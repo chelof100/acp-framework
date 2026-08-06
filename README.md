@@ -21,18 +21,22 @@ DOI: [10.5281/zenodo.19672575](https://doi.org/10.5281/zenodo.19672575) &nbsp;·
 
 ## Serie de Investigación
 
-ACP es la base publicada de una serie de seis papers sobre gobernanza formal de agentes. Cada paper aborda una capa distinta del stack de gobernanza.
+ACP es la base publicada de una serie de diez papers sobre gobernanza formal de agentes. Cada paper aborda una capa distinta del stack de gobernanza.
 
 | Paper | Título | Repo | Estado |
 |---|---|---|---|
 | **Paper 0** | Fronteras de Decisión Atómica | [decision-boundary-model](https://github.com/chelof100/decision-boundary-model) | [Zenodo](https://doi.org/10.5281/zenodo.19670649) · [arXiv:2604.17511](https://arxiv.org/abs/2604.17511) |
 | **Paper 1** | Agent Control Protocol (ACP) — este repo | [acp-framework](https://github.com/chelof100/acp-framework) | [Zenodo](https://doi.org/10.5281/zenodo.19672575) · [arXiv:2603.18829](https://arxiv.org/abs/2603.18829) |
 | **Paper 2** | De Admisión a Invariantes (IML) | [iml-benchmark](https://github.com/chelof100/iml-benchmark) | [Zenodo](https://doi.org/10.5281/zenodo.19672589) · [arXiv:2604.17517](https://arxiv.org/abs/2604.17517) |
-| **Paper 3** | Gobernanza Atómica Justa | [fair-atomic-governance](https://github.com/chelof100/fair-atomic-governance) | [Zenodo](https://doi.org/10.5281/zenodo.19672597) · arXiv: bajo revisión |
-| **Paper 4** | Gobernanza Multi-Escala Irreducible | [compositional-governance](https://github.com/chelof100/compositional-governance) | [Zenodo](https://doi.org/10.5281/zenodo.19672608) · arXiv: bajo revisión |
-| **Paper 5** | Modelo de Autoridad Reconstructiva (RAM) | [reconstructive-authority-model](https://github.com/chelof100/reconstructive-authority-model) | [Zenodo](https://doi.org/10.5281/zenodo.19669430) · arXiv: bajo revisión |
+| **Paper 3/4** | Estructura de Gobernanza Irreducible | [governance-structure](https://github.com/chelof100/governance-structure) | [Zenodo](https://doi.org/10.5281/zenodo.19708496) · arXiv: en apelación |
+| **Paper 5** | Modelo de Autoridad Reconstructiva (RAM) | [reconstructive-authority-model](https://github.com/chelof100/reconstructive-authority-model) | [Zenodo](https://doi.org/10.5281/zenodo.19669430) · [arXiv:2604.22898](https://arxiv.org/abs/2604.22898) |
+| **Paper 6** | Operacionalizando la Autoridad Reconstructiva | [operationalizing-ram](https://github.com/chelof100/operationalizing-ram) | [Zenodo](https://doi.org/10.5281/zenodo.19699460) · [arXiv:2605.23935](https://arxiv.org/abs/2605.23935) |
+| **Paper 7** | Cerrando la Brecha de Ejecución (Empírico) | [agent-governance-applied](https://github.com/chelof100/agent-governance-applied) | [Zenodo](https://doi.org/10.5281/zenodo.19929771) · arXiv: en apelación |
+| **Paper 8** | Gobernanza Vinculada a Identidad (APB) | [identity-bound-governance](https://github.com/chelof100/identity-bound-governance) | [Zenodo](https://doi.org/10.5281/zenodo.20157139) · arXiv: en apelación |
+| **Paper 9** | Gobernanza Nativa de MCP | [mcp-governed-agents](https://github.com/chelof100/mcp-governed-agents) | [Zenodo](https://doi.org/10.5281/zenodo.20162878) · arXiv: pendiente |
+| **Paper 10** | Gobernanza No Bloqueante | [non-blocking-governance](https://github.com/chelof100/non-blocking-governance) | [Zenodo](https://doi.org/10.5281/zenodo.20214654) · arXiv: pendiente |
 
-**Lógica de la serie:** Paper 0 prueba *cuándo* puede garantizarse admisibilidad → Paper 1 (ACP) construye el protocolo → Paper 2 detecta deriva invisible al enforcement → Paper 3 prueba que enforcement correcto ≠ asignación justa → Paper 4 compone todas las capas y prueba su necesidad conjunta → Paper 5 (RAM) provee cierre operacional: cuándo ejecutar bajo observabilidad parcial.
+**Lógica de la serie:** Paper 0 prueba *cuándo* puede garantizarse admisibilidad → Paper 1 (ACP) construye el protocolo → Paper 2 detecta deriva invisible al enforcement → Paper 3/4 prueba que enforcement correcto ≠ asignación justa y establece la irreducibilidad de la arquitectura de cuatro capas → Paper 5 (RAM) provee cierre operacional: cuándo ejecutar bajo observabilidad parcial → Paper 6 operacionaliza RAM como un Recovery Loop de runtime → Paper 7 aporta la primera validación empírica del stack completo sobre agentes LangGraph reales → Paper 8 establece accountability vinculada a identidad para agentes en halt (Fase II: gobernanza de la gobernanza) → Paper 9 despliega esa gobernanza de forma transparente en la capa de protocolo MCP → Paper 10 la vuelve no bloqueante mediante supervisión humana asíncrona basada en escrow.
 
 ---
 
