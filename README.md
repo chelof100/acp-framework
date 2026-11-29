@@ -1,5 +1,7 @@
 # ACP — Agent Control Protocol
 
+> ⚠️ **Aviso de seguridad:** la implementación de referencia del servidor ACP (incluida la imagen Docker) está bajo revisión de seguridad. No utilizarla en producción hasta que finalice la revisión y se publique una versión validada.
+
 **Control de admisión para acciones de agentes.**
 
 Antes de que un agente mute el estado del sistema, ACP responde cuatro preguntas: *¿Quién es este agente? ¿Qué está autorizado a hacer? ¿Esta acción cumple la política vigente? ¿Puede el resultado atribuirse a una institución responsable?*
