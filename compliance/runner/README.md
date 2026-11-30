@@ -16,7 +16,7 @@ This runner implements that contract, making the system testable and verifiable 
 ## Usage
 
 ```bash
-# Library mode (default — runs against the Go reference implementation)
+# Library mode (default — llama a la biblioteca de decisión en Go, no al servidor)
 go run . --mode library --dir ../test-vectors/sequence
 
 # HTTP mode (validate an external server)
@@ -91,7 +91,9 @@ The `expected.denied_reason` field is optional and only checked when present
 | `SEQ-FANOM-RULE3-001` | 4 | Pattern accumulation → APPROVED→ESCALATED at step 4 |
 | `SEQ-COOLDOWN-001` | 4 | 3×DENIED → cooldown; step 4 blocked with `COOLDOWN_ACTIVE` |
 
-All 5/5 pass against the Go reference implementation in library mode.
+Los 5 pasan en modo biblioteca, que llama directamente a la biblioteca de decisión (`pkg/risk`). No dice nada del servidor HTTP y no es un resultado de conformidad.
+
+Tal como está publicado, `go run` se detuvo con `updates to go.mod needed` (Go 1.26.0). El 5/5 se obtuvo en una copia cambiando solo `go 1.22` por `go 1.22.0` en el `go.mod` de este módulo.
 
 ## Adding New Vectors
 

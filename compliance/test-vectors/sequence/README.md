@@ -51,7 +51,9 @@ cd compliance/runner
 go run . --mode library --dir ../test-vectors/sequence
 ```
 
-All 5 vectors: **5/5 PASS | CONFORMANT**
+Los 5 vectores pasaron en modo biblioteca (`pkg/risk`, no el servidor HTTP). El runner puede imprimir `CONFORMANT`: vale solo para estos vectores de secuencia y no es conformidad con ACP.
+
+Tal como está publicado, `go run` se detuvo con `updates to go.mod needed` (Go 1.26.0); pasó en una copia cambiando `go 1.22` por `go 1.22.0` en `compliance/runner/go.mod`.
 
 ## Execution Contract
 

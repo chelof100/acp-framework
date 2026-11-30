@@ -12,7 +12,7 @@ Este directorio contiene implementaciones experimentales de partes de ACP.
 
 ```
 reference-impl/
-├── acp-go/              # Go — Institutional Validator + IUT (Reference Implementation)
+├── acp-go/              # Go — Institutional Validator + IUT (experimental)
 │   ├── pkg/
 │   │   ├── crypto/      # Ed25519 identity, AgentID derivation (ACP-SIGN-1.0)
 │   │   ├── tokens/      # Capability Token parsing & 9-step verification (ACP-CT-1.0)

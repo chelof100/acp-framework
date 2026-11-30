@@ -2,11 +2,11 @@
 
 ## ¿Qué es ACP?
 
-ACP (Agent Control Protocol) es un estándar de protocolo — como JWT u OAuth — que define gobernanza constitucional para agentes autónomos. No es una librería de software. La spec es el producto; las implementaciones son evidencia de que la spec funciona.
+ACP (Agent Control Protocol) es un estándar de protocolo — como JWT u OAuth — que define gobernanza constitucional para agentes autónomos. No es una librería de software. La spec es el producto.
 
 ## ¿Es ACP un software que puedo instalar?
 
-No. ACP es una especificación. Tú la implementas. Existen implementaciones de referencia en [`impl/`](../impl/) para demostrar que la spec es implementable, pero el artefacto autoritativo es la spec en [`spec/`](../spec/).
+No. ACP es una especificación. Tú la implementas. El código de [`impl/`](../impl/) es parcial y experimental: no es conforme con ningún nivel de ACP ni demuestra que toda la spec sea implementable. El artefacto autoritativo es la spec en [`spec/`](../spec/).
 
 ## ¿Cómo se relaciona ACP con MIR y ARAF?
 
