@@ -1,3 +1,4 @@
+# Aviso de seguridad: el servidor ACP de este repositorio está bajo revisión de seguridad. No lo ejecutes, no lo expongas en ninguna red (tampoco interna) ni uses ninguna clave publicada en este repositorio.
 version: "3.9"
 
 # ─── ACP Reference Implementation — Docker Compose ───────────────────────────

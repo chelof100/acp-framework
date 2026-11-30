@@ -3,6 +3,8 @@
 > ⚠️ **Aviso de seguridad:** la implementación de referencia del servidor ACP (incluida la imagen Docker) está bajo revisión de seguridad. No utilizarla en producción hasta que finalice la revisión y se publique una versión validada.
 >
 > **No expongas este servidor en ninguna red, tampoco interna. No uses ninguna clave publicada en este repositorio.**
+>
+> **Alcance:** el código de `impl/` es una implementación parcial y experimental. **No** es conforme con ningún nivel de conformidad de ACP. El servidor HTTP no aplica los requisitos de autenticación y autorización de ACP-API-1.0.
 
 **Control de admisión para acciones de agentes.**
 
@@ -553,7 +555,7 @@ acp-framework/
 ├── archive/
 │   └── specs/         ← versiones de especificación supersedidas (referencia histórica)
 ├── impl/
-│   └── go/            ← implementación de referencia
+│   └── go/            ← implementación experimental
 ├── ARCHITECTURE.md    ← modelo de dominio formal, grafo de dependencias
 ├── CHANGELOG.md
 └── README.md
@@ -598,26 +600,6 @@ python agent_demo.py
 # ACP deniega todo fund_transfer inducido por IPI (RS=80); cooldown activa tras 3 denegaciones
 ```
 
-Health check:
-
-```bash
-curl http://localhost:8080/acp/v1/health
-```
-
-```json
-{
-  "acp_version": "1.0",
-  "status": "operational",
-  "timestamp": 1718920000,
-  "components": {
-    "policy_engine": "operational",
-    "audit_ledger": "operational",
-    "agent_registry": "operational",
-    "rev_endpoint": "operational"
-  }
-}
-```
-
 ---
 
 ## Roadmap
@@ -626,11 +608,11 @@ curl http://localhost:8080/acp/v1/health
 |---|---|
 | ACP-CONF-1.2 | ✅ Completo — única fuente normativa de conformidad |
 | ACP-LEDGER-1.3 | ✅ Completo — sig normativamente obligatorio |
-| OpenAPI spec (`openapi/acp-api-1.0.yaml`) | ✅ Completo — OpenAPI 3.1.0, todos los endpoints ACP-API-1.0 |
-| Vectores de prueba de conformidad (CORE · DCMA · HP · LEDGER · EXEC · PROV · PCTX · REP · RISK-2.0) | ✅ Completo — 73 firmados + 65 RISK-2.0 sin firmar |
-| Implementación de referencia — 23 paquetes Go (L1–L4) | ✅ Completo — `impl/go/pkg/` cubre todos los niveles de conformidad |
+| OpenAPI spec (`openapi/acp-api-1.0.yaml`) | ✅ Documento completo (18 rutas) — el servidor implementa solo 12 y no es conforme |
+| Vectores de prueba de conformidad (CORE · DCMA · HP · LEDGER · EXEC · PROV · PCTX · REP · RISK-2.0) | ⚠️ Publicados — 73 firmados + 65 RISK-2.0 sin firmar; el evaluador de referencia pasa 12 de los firmados |
+| Implementación Go experimental (`impl/go/`) | ⚠️ Parcial — no se declara ningún nivel de conformidad |
 | `pkg/psn` policy snapshot | ✅ Completo — transiciones atómicas, único snapshot ACTIVE |
-| Python SDK — `ACPAdmissionGuard` + `@acp_tool` (LangChain) | ✅ Completo — `impl/python/` |
+| Python SDK — `ACPAdmissionGuard` + `@acp_tool` (LangChain) | ⚠️ Parcial — `impl/python/`; no es un cliente conforme para todas las rutas |
 | ACP-RISK-2.0 — `F_anom` + Cooldown + `pkg/risk` | ✅ Completo — determinístico, sub-µs, 65 vectores |
 | ACP-RISK-3.0 — Rule 1 context-scoped (`pkg/risk/engine.go`) | ✅ Completo — v1.22 · `CountPattern(ctxKey, 60s)` reemplaza `CountRequests(agentID)` · state-mixing cross-context eliminado |
 | Demo payment-agent (`examples/payment-agent/`) | ✅ Completo — v1.16 |
@@ -643,8 +625,8 @@ curl http://localhost:8080/acp/v1/health
 | Redis pipelining (`compliance/adversarial/redis_pipelined.go`) | ✅ Completo — v1.20 · 2 RTTs/request · ~1.8× speedup |
 | ML-DSA-65 benchmarks (`pkg/sign2/sign2_bench_test.go`) | ✅ Completo — v1.20 · Ed25519 ~25 µs sign / ~56 µs verify · ML-DSA-65 ~100–130 µs sign / ~81 µs verify |
 | NullQuerier + StatelessEngine (`pkg/risk/null_querier.go`, `stateless_engine.go`) | ✅ Completo — v1.21 · baseline stateless sin estado histórico para comparación directa |
-| Experimento 5: stateless vs. stateful (`pkg/risk/stateless_comparison_test.go`) | ✅ Completo — v1.21 · 500 req · stateless 500/500 vs ACP 2/500 (0.4%) · latencia de detección 11 acciones |
-| Experimento 6: vulnerabilidad state-mixing (`pkg/risk/statemixing_test.go`) | ✅ Completo — v1.21 · contaminación cross-context Rule 1 · RS +20 · ESCALATED→DENIED tras 11 data.read |
+| Experimento 6: stateless vs. stateful (`pkg/risk/stateless_comparison_test.go`) | ✅ Completo — 500 req · stateless 500/500 vs ACP 2/500 (0.4%) · latencia de detección 11 acciones |
+| Experimento 7: vulnerabilidad state-mixing (`pkg/risk/statemixing_test.go`) | ⚠️ Salteado en el código actual (documenta RISK-2.0) |
 | Análisis state-mixing (paper §State-Mixing Vulnerability) | ✅ Completo — v1.21 · caracterización formal · números Exp 6 · camino de mitigación ACP-RISK-3.0 |
 | Fix state-mixing (Exp 7, `pkg/risk/statemixing_fix_test.go`) | ✅ Completo — v1.22 · RISK-3.0 · 3 escenarios · clean RS=50 ESCALATED · contaminado RS=50 ESCALATED · burst mismo-contexto RS=85 DENIED |
 | Deviation collapse (Exp 9, `compliance/adversarial/exp_deviation_collapse.go`) | ✅ Completo — v1.23 · 3 fases: baseline BAR=0.70 → collapse BAR=0.00 → counterfactual BAR=1.00 |
@@ -652,13 +634,13 @@ curl http://localhost:8080/acp/v1/health
 | `pkg/barmonitor` — BAR-Monitor con detección de tendencia ΔBAR | ✅ Completo — v1.24 · 18 tests · AlertThreshold + AlertTrend · ring buffer thread-safe |
 | API `EvaluateCounterfactual` (`impl/go/pkg/risk/counterfactual.go`) | ✅ Completo — v1.24 · 14 tests · 3 factories (estructural/conductual/temporal) · fail-closed |
 | TLA+ `FailureConditionPreservation` + `NoDegenerateAdmissibility` (11 invariantes) | ✅ Completo — v1.27 · 0 violaciones · 4,294,930,695 estados distintos (two-agent LB=11, 10.5h) |
-| Endpoint HTTP `POST /acp/v1/counterfactual` (`impl/go/cmd/acp-server/`) | ✅ Completo — v1.25 · 7 tests de integración · mutaciones estructurales + conductuales vía HTTP |
+| Endpoint HTTP `POST /acp/v1/counterfactual` | ❌ No disponible en este repositorio |
 | Modelo formal de adversario A=(K,S,B) + taxonomía de experimentos (Exp 1–14) | ✅ Completo — v1.29 · black-box / formula-aware / full-state · todos los experimentos mapeados |
 | Análisis de sensibilidad de umbrales (Exp 11, 5 configs ±10 pts) | ✅ Completo — v1.26 · tasa de falsa denegación 0.00 en todas · BAR monótono 0.75→0.60 · T3 óptimo local |
 | Garantías de detección — Proposición + P(detectar) binomial | ✅ Completo — v1.26 · W=40 τ=0.10 · P=1.00 en p₁=0.00 · P=0.95 en p₁=0.05 |
 | Comparación funcional con AgentSpec (5 dimensiones) | ✅ Completo — v1.26 · composable, no competitivo · detección de governance collapse como diferenciador |
 | Exp 12: control de admisión IPI multi-herramienta (`compliance/adversarial/exp_agent_multitool.go`) | ✅ Completo — v1.27 · 4 herramientas · 3 fases · BAR A=0.30/B=1.00/C=0.30 · persistencia F_anom 24h |
-| Demo IPI con LLM real (`demos/ollama-agent/agent_demo.py`) | ✅ Completo — v1.27 · DeepSeek-R1:8b · 5 turnos · IPI bloqueada · cooldown activado |
+| Demo IPI con LLM real (`demos/ollama-agent/agent_demo.py`) | ⚠️ Solo ilustrativa — script propio con una regla simplificada; no usa código de ACP |
 | Análisis de tasa de falsa denegación (§False-Denial Rate Analysis) | ✅ Completo — v1.27 · 0.00 estado limpio (Exp 11) · 0.00 post-ataque bajo riesgo (Exp 12 Fase C) |
 | Modelo de madurez de despliegue (Tier 1/2/3) + perfiles PolicyConfig (Low/Medium/High/Critical) | ✅ Completo — v1.27 · BAR baseline por perfil · guía de migración RISK-2.0→RISK-3.0 |
 | Exp 13: Ventana de coordinación acotada (`compliance/adversarial/exp_coordination_window.go`) | ✅ Completo — v1.28 · CW=2N linealidad exacta · semántica evaluate-then-mutate · k₀=2 por agente · cota O(N) |
@@ -669,7 +651,7 @@ curl http://localhost:8080/acp/v1/health
 | Modelo de confianza ITA (paper §Trust Model and Failure Modes) | ✅ Completo — v1.20 · bootstrap / compromise window / revocation authority — claims semi-formales |
 | TypeScript SDK (`impl/typescript/`) | ✅ Completo — v1.4.0 · zero-deps · 68 tests |
 | Rust SDK (`impl/rust/`) | ✅ Completo — v1.4.0 · ed25519-dalek v2 · 43 tests |
-| v1.x | Protocolo core e implementación de referencia — activo |
+| v1.x | Protocolo core — activo; implementación experimental |
 | v2.0 | ACP Descentralizado (ACP-D) — en diseño |
 | futuro | Verificación ZK, gobernanza descentralizada |
 

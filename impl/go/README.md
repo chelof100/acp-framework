@@ -1,21 +1,15 @@
-# ACP Go — Servidor de Referencia
+# ACP Go — Servidor experimental
+
+> ⚠️ **Aviso de seguridad:** el servidor ACP de este repositorio está bajo revisión de seguridad. No lo ejecutes, no lo expongas en ninguna red (tampoco interna) ni uses ninguna clave publicada en este repositorio.
+>
+> **Alcance:** el código de `impl/` es una implementación parcial y experimental. **No** es conforme con ningún nivel de conformidad de ACP. El servidor HTTP no aplica los requisitos de autenticación y autorización de ACP-API-1.0.
 
 Implementación de referencia del **Agent Control Protocol (ACP)** en Go 1.22.
 Servidor HTTP que implementa las especificaciones core del protocolo para entornos de agentes IA autónomos.
 
-## Especificaciones implementadas
+## Cobertura de especificaciones
 
-| Spec | Descripción | Estado |
-|------|-------------|--------|
-| ACP-HP-1.0 | Handshake Protocol — challenge/verify con Proof of Possession | ✅ |
-| ACP-SIGN-1.0 | Firmas Ed25519 determinísticas con JCS (RFC 8785) | ✅ |
-| ACP-CT-1.0 | Capability Tokens — delegación verificable de permisos | ✅ |
-| ACP-RISK-1.0 | Motor de evaluación de riesgo (score 0–100, 3 niveles) | ✅ |
-| ACP-REV-1.0 | Revocación de tokens y agentes | ✅ |
-| ACP-REP-1.1 | Motor de reputación de agentes | ✅ |
-| ACP-API-1.0 | Middleware de validación + response envelopes + OpenAPI spec | ✅ |
-| ACP-EXEC-1.0 | Execution Tokens single-use (máx. 300 segundos) | ✅ |
-| ACP-LEDGER-1.0 | Audit Ledger append-only con hash chain SHA-256 | ✅ |
+No se declara conformidad con ninguna especificación. Las bibliotecas cubren mecanismos seleccionados, con cobertura de tests despareja. Con el evaluador de referencia actual pasan 12 de los 73 vectores de conformidad firmados.
 
 ## Estructura de paquetes
 
@@ -65,20 +59,7 @@ go vet ./...
 
 ## Ejecución
 
-```bash
-export ACP_INSTITUTION_PUBLIC_KEY="cA4s58S2dEJ-qye6ggvPbw-uvmjgn-hWQpIRTkHcakE"
-export ACP_INSTITUTION_PRIVATE_KEY="<base64url_privkey_64_bytes>"
-export ACP_INSTITUTION_ID="org.mi-institucion"
-go run ./cmd/acp-server
-```
-
-### Con Docker
-
-```bash
-docker compose up
-```
-
-Configura `ACP_INSTITUTION_PUBLIC_KEY` y opcionalmente `ACP_INSTITUTION_PRIVATE_KEY` en el entorno o en un archivo `.env`.
+> **Suspendido.** Las instrucciones para ejecutar el servidor se retiran mientras está bajo revisión de seguridad. No lo ejecutes, tampoco con una imagen Docker publicada antes.
 
 ## Endpoints
 
@@ -125,14 +106,6 @@ El ledger registra todos los eventos relevantes del sistema en una cadena verifi
   "hash": "<SHA-256_base64url_de_este_evento>",
   "sig": "<firma_institucional_Ed25519>"
 }
-```
-
-## Clave de prueba (solo desarrollo)
-
-Seed determinístico RFC 8037 key A:
-```
-seed:    9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae3d55
-pubkey:  cA4s58S2dEJ-qye6ggvPbw-uvmjgn-hWQpIRTkHcakE
 ```
 
 ## Invariante fundamental

@@ -186,18 +186,7 @@ Formato de respuesta MCP:
 
 ---
 
-## Ejecutar con el servidor de referencia ACP
+## Ejecutar contra un servidor
 
-Los tres demos de integración soportan `--online` para ejecutarse contra el servidor
-de referencia ACP en lugar de la capa crypto offline:
 
-```bash
-docker run -p 8080:8080 \
-  -e ACP_INSTITUTION_PUBLIC_KEY=cA4s58S2dEJ-qye6EpJaJKKaVfvPT8mAQf97Vo8TInk \
-  ghcr.io/chelof100/acp-server:latest
-
-python examples/admission_control_demo.py --online
-python examples/langchain_agent_demo.py --online
-python examples/pydantic_ai_demo.py --online
-python examples/mcp_server_demo.py --online
-```
+> **Suspendido.** Las instrucciones para ejecutar el servidor se retiran mientras está bajo revisión de seguridad. No lo ejecutes, tampoco con una imagen Docker publicada antes.
