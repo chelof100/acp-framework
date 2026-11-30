@@ -1,6 +1,8 @@
 # ACP — Agent Control Protocol
 
 > ⚠️ **Aviso de seguridad:** la implementación de referencia del servidor ACP (incluida la imagen Docker) está bajo revisión de seguridad. No utilizarla en producción hasta que finalice la revisión y se publique una versión validada.
+>
+> **No expongas este servidor en ninguna red, tampoco interna. No uses ninguna clave publicada en este repositorio.**
 
 **Control de admisión para acciones de agentes.**
 
@@ -561,11 +563,9 @@ acp-framework/
 
 ## Quick Start
 
-```bash
-# Opción 1: Go reference server
-cd impl/go
-docker compose up
+> **Suspendido.** Las instrucciones para ejecutar el servidor de referencia se retiran temporalmente mientras está bajo revisión de seguridad. No lo ejecutes, tampoco con la imagen Docker publicada antes.
 
+```bash
 # Opción 6: ACR-1.0 sequence compliance runner — valida comportamiento stateful de ACP-RISK-3.0
 cd compliance/runner
 go run . --mode library --dir ../test-vectors/sequence --strict

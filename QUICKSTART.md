@@ -1,30 +1,18 @@
 # ACP Framework — Quickstart
 
 > ⚠️ **Aviso de seguridad:** la implementación de referencia del servidor ACP (incluida la imagen Docker) está bajo revisión de seguridad. No utilizarla en producción hasta que finalice la revisión y se publique una versión validada.
+>
+> **No expongas este servidor en ninguna red, tampoco interna. No uses ninguna clave publicada en este repositorio.**
 
 ## One-liner (Docker)
 
-```bash
-# Start ACP server with the RFC 8037 dev key
-docker run -p 8080:8080 \
-  -e ACP_INSTITUTION_PUBLIC_KEY=cA4s58S2dEJ-qye6EpJaJKKaVfvPT8mAQf97Vo8TInk \
-  ghcr.io/chelof100/acp-server:latest
-```
-
-```bash
-# Health check
-curl http://localhost:8080/acp/v1/health
-```
-
-> For production: replace `ACP_INSTITUTION_PUBLIC_KEY` with your own Ed25519 public key.
-> See `impl/go/.env.example` for all configuration options.
+> **Suspendido.** Las instrucciones para ejecutar el servidor de referencia se retiran temporalmente mientras está bajo revisión de seguridad. No lo ejecutes, tampoco con la imagen Docker publicada antes.
 
 ---
 
 ## Make targets
 
 ```bash
-make demo          # start server in dev mode + health check
 make test          # run all Go tests
 make vectors       # run 51 conformance test vectors
 make python-demo   # run Python admission control demo (no server needed)
@@ -58,41 +46,7 @@ Start here if you want to build a conformant ACP implementation.
 
 ### Path C — Run the reference implementation
 
-**Prerequisites:** Go 1.22+, Docker (optional)
-
-**Step 1 — Build and start the server**
-
-```bash
-git clone https://github.com/chelof100/acp-framework-en
-cd acp-framework-en/impl/go
-
-# Generate a dev key
-go run ./cmd/keygen
-
-# Start the server (set your institution key)
-export ACP_INSTITUTION_PUBLIC_KEY=<base64url_ed25519_public_key>
-go run ./cmd/acp-server
-```
-
-**Step 2 — Health check**
-
-```bash
-curl http://localhost:8080/acp/v1/health
-```
-
-```json
-{
-  "acp_version": "1.0",
-  "status": "operational",
-  "timestamp": 1718920000,
-  "components": {
-    "policy_engine": "operational",
-    "audit_ledger": "operational",
-    "agent_registry": "operational",
-    "rev_endpoint": "operational"
-  }
-}
-```
+> **Suspendido.** Las instrucciones para ejecutar el servidor de referencia se retiran temporalmente mientras está bajo revisión de seguridad. No lo ejecutes, tampoco con la imagen Docker publicada antes.
 
 **Step 3 — Run the conformance test vectors**
 
@@ -106,8 +60,6 @@ go build ./cmd/acp-evaluate
 go run ./cmd/acp-runner \
   --impl ./acp-evaluate \
   --suite ../../compliance/test-vectors
-
-# Expected: 51/51 PASS → CONFORMANT L1–L3 (CORE + DCMA + HP + LEDGER + EXEC + PROV)
 ```
 
 ### Path D — Contribute to the framework
