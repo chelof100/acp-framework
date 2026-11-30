@@ -17,12 +17,7 @@ This demo works in two modes:
 Run offline:
     python examples/admission_control_demo.py
 
-Run with Go server:
-    cd impl/go && go build -o acp-server.exe ./cmd/acp-server
-    python examples/admission_control_demo.py --print-pubkey
-    # copy output pubkey, then:
-    ACP_INSTITUTION_PUBLIC_KEY=<pubkey> ./acp-server.exe
-    python examples/admission_control_demo.py --online
+La ejecución del servidor ACP está suspendida mientras está bajo revisión de seguridad.
 
 Dependencies:
     pip install cryptography>=42.0.0
@@ -285,17 +280,13 @@ def demo_offline(institution: AgentIdentity) -> None:
     info("Non-escalation: executor cannot delegate 'agent.delegate' — it doesn't hold it")
 
     print(f"\n{BOLD}Offline demo complete.{RESET}")
-    print("To run the full online admission check, start the Go server:")
-    print("  cd impl/go && go build -o acp-server.exe ./cmd/acp-server")
-    print("  python examples/admission_control_demo.py --print-pubkey")
-    print("  ACP_INSTITUTION_PUBLIC_KEY=<pubkey> ./acp-server.exe")
-    print("  python examples/admission_control_demo.py --online")
+    print("La ejecución del servidor ACP está suspendida mientras está bajo revisión de seguridad.")
 
 
 def demo_online(client: ACPClient, guard: ACPAdmissionGuard) -> None:
     """
     Online demo: full admission check via ACP server.
-    Requires the Go reference server to be running.
+    La ejecución del servidor ACP está suspendida mientras está bajo revisión de seguridad.
     """
     payment_system = PaymentSystem()
 

@@ -696,11 +696,7 @@ def main() -> None:
     print(f"  export OPENAI_API_KEY=sk-...")
     print(f"  python examples/langchain_agent_demo.py --with-llm")
     print()
-    print(f"{DIM}To run against the ACP reference server:{RESET}")
-    print(f"  docker run -p 8080:8080 \\")
-    print(f"    -e ACP_INSTITUTION_PUBLIC_KEY={pubkey_str}... \\")
-    print(f"    ghcr.io/chelof100/acp-server:latest")
-    print(f"  python examples/langchain_agent_demo.py --online")
+    print(f"{DIM}La ejecución del servidor ACP está suspendida mientras está bajo revisión de seguridad.{RESET}")
 
 
 if __name__ == "__main__":

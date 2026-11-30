@@ -8,17 +8,7 @@ Demostración completa de extremo a extremo:
   4. Registrar agente con el servidor ACP
   5. Ejecutar handshake PoP completo: desafío → firma → verificación via headers HTTP
 
-Para probar con el servidor de referencia Go:
-    cd acp-go && go build -o acp-server.exe ./cmd/acp-server
-
-    # Ejecutar este script UNA VEZ con --print-pubkey para obtener la clave pública institucional:
-    python examples/agent_payment.py --print-pubkey
-
-    # Iniciar servidor con esa clave pública:
-    ACP_INSTITUTION_PUBLIC_KEY=<salida_anterior> ./acp-server.exe
-
-    # Ejecutar la demo completa:
-    python examples/agent_payment.py
+La ejecución del servidor ACP está suspendida mientras está bajo revisión de seguridad.
 
 Variables de entorno:
     ACP_SERVER_URL        default: http://localhost:8080
@@ -96,7 +86,7 @@ def main() -> None:
     institution = _load_identity("ACP_INSTITUTION_SEED")
     if not os.getenv("ACP_INSTITUTION_SEED"):
         print("[INFO] ACP_INSTITUTION_SEED no configurado — generando clave institucional efímera")
-        print("[INFO] Para probar con el servidor Go, ejecutar con --print-pubkey primero\n")
+        print("[INFO] La ejecución del servidor ACP está suspendida mientras está bajo revisión de seguridad.\n")
 
     agent = _load_identity("ACP_AGENT_SEED")
     if not os.getenv("ACP_AGENT_SEED"):
@@ -173,13 +163,7 @@ def _show_offline_demo(agent: AgentIdentity, signer: ACPSigner) -> None:
     print("--- Demo PoP sin conexión (channel binding ACP-HP-1.0) ---")
     print(f"  signed_payload : {signed_payload}")
     print(f"  X-ACP-Signature: {sig_b64[:40]}...")
-    print("\nPara ejecutar el flujo completo:")
-    print("  1. Obtener clave pública institucional:")
-    print("       python examples/agent_payment.py --print-pubkey")
-    print("  2. Iniciar servidor Go:")
-    print("       ACP_INSTITUTION_PUBLIC_KEY=<pubkey> ./acp-server.exe")
-    print("  3. Ejecutar demo:")
-    print("       python examples/agent_payment.py")
+    print("\nLa ejecución del servidor ACP está suspendida mientras está bajo revisión de seguridad.")
 
 
 if __name__ == "__main__":

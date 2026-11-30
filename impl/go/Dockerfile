@@ -1,3 +1,4 @@
+# SUSPENDIDO: no construyas ni ejecutes esta imagen. El servidor está bajo revisión de seguridad.
 # ─── Stage 1: Build ───────────────────────────────────────────────────────────
 FROM golang:1.22-alpine AS builder
 
